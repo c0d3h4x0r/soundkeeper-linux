@@ -1,0 +1,13 @@
+#!/bin/bash
+
+COMMAND_NAME="${0##*/}"
+THIS_PID="$$"
+
+if ps -o command= -N -p "${THIS_PID}" | grep -q -E "(^|/)${COMMAND_NAME}$"; then
+    echo >&2 "${COMMAND_NAME} is already running on this system, nothing to do"
+    exit 1
+fi
+
+# This uses the 'play' tool from the 'sox' package.
+
+play -q -r 48000 -n -t alsa -b 16 -c 2 synth sin 10 vol -50dB
